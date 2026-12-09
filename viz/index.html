@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitaciones vacías</title>
+<meta name="description" content="Cuándo se cancela una reserva de hotel: antelación y peticiones especiales en dos hoteles de Portugal (2015–2017).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --paper-2: #f0f0ee;
+  --ink: #000000; --ink-2: #3b3b3b; --muted: #6e6e6e; --hair: #dcdcdc;
+  --city: #1f4fa8; --resort: #b07607; --both: #000000;
+  --seq-lo: #e3eaf7; --seq-hi: #0d2c6b;
+  --seq: #e3eaf7, #9ec5f4, #3987e5, #1c5cab, #0d2c6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0a0a0a; --paper-2: #181818;
+    --ink: #f2f2f2; --ink-2: #c4c4c4; --muted: #8c8c8c; --hair: #2b2b2b;
+    --city: #5b84de; --resort: #b97d0a; --both: #f2f2f2;
+    --seq-lo: #1a2438; --seq-hi: #a9c2f5;
+    --seq: #1a2438, #184f95, #2a78d6, #6da7ec, #cde2fb;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0a0a0a; --paper-2: #181818;
+  --ink: #f2f2f2; --ink-2: #c4c4c4; --muted: #8c8c8c; --hair: #2b2b2b;
+  --city: #5b84de; --resort: #b97d0a; --both: #f2f2f2;
+  --seq-lo: #1a2438; --seq-hi: #a9c2f5;
+  --seq: #1a2438, #184f95, #2a78d6, #6da7ec, #cde2fb;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 60px; }
+body { margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 18px/1.5 "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.035em; text-wrap: balance; }
+p { margin: 0 0 16px; max-width: 60ch; }
+strong { font-weight: 700; }
+.dim { color: var(--ink-2); }
+.small { font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
+:focus-visible { outline: 3px solid var(--city); outline-offset: 2px; }
+
+/* barra superior */
+.bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 3px solid var(--ink); }
+.bar-in { max-width: 1200px; margin: 0 auto; padding: 0 16px; height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { font-weight: 800; letter-spacing: -0.03em; font-size: 1.05rem; }
+.seg { display: flex; border: 2px solid var(--ink); }
+.seg button { font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink); background: var(--paper); border: 0; padding: 6px 14px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: background .2s, color .2s; }
+.seg button + button { border-left: 2px solid var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.sw { width: 10px; height: 10px; display: inline-block; }
+.progress { position: absolute; left: 0; bottom: -3px; height: 3px; width: 100%; background: var(--city); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* portada */
+.hero { padding: 56px 0 0; }
+.hero h1 { font-size: clamp(2.5rem, 6.2vw, 5.4rem); line-height: 0.92; font-weight: 800; letter-spacing: -0.05em; }
+.hero h1 .line { display: block; overflow: hidden; }
+.hero h1 .line > span { display: block; transform: translateY(105%); animation: rise .9s cubic-bezier(.2,.7,.1,1) forwards; }
+.hero h1 .line:nth-child(2) > span { animation-delay: .08s; } .hero h1 .line:nth-child(3) > span { animation-delay: .16s; }
+@keyframes rise { to { transform: none; } }
+.hero-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; margin-top: 44px; padding-top: 22px; border-top: 3px solid var(--ink); align-items: start; }
+.lede { font-size: 1.3rem; line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--ink); margin-top: 28px; }
+.facts div { padding: 14px 0 16px; border-bottom: 1px solid var(--ink); }
+.facts div:nth-child(odd) { padding-right: 14px; border-right: 1px solid var(--ink); }
+.facts div:nth-child(even) { padding-left: 14px; }
+.facts b { display: block; font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.facts span { font-size: 0.86rem; color: var(--ink-2); }
+
+.rack { margin: 0; }
+.rack-grid { display: grid; grid-template-columns: 2em repeat(10, 1fr); gap: 4px; font-size: 0.68rem; }
+.floor { color: var(--muted); align-self: center; font-variant-numeric: tabular-nums; font-weight: 600; }
+.room { aspect-ratio: 1.3; background: var(--city); color: var(--paper); display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums;
+  border: 2px solid var(--city); transition: background .35s, color .35s, border-color .35s; }
+.room.empty { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+.rack figcaption { margin-top: 14px; display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.86rem; font-weight: 500; }
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.key i { width: 18px; height: 14px; display: inline-block; }
+.counter { font-size: 0.86rem; margin-top: 4px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* cinta */
+.ticker { margin-top: 64px; background: var(--ink); color: var(--paper); overflow: hidden; white-space: nowrap; font-weight: 700; letter-spacing: -0.02em;
+  font-size: 1.05rem; padding: 12px 0; border-top: 3px solid var(--ink); }
+.ticker-track { display: inline-block; animation: tick 40s linear infinite; }
+.ticker-track span { margin-right: 48px; }
+.ticker-track span::after { content: "■"; margin-left: 48px; color: var(--resort); }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* secciones */
+section { padding: 0 0 40px; margin-top: 96px; position: relative; }
+.sec-head { display: grid; grid-template-columns: 1.2fr 5fr; gap: 24px; align-items: end; padding-bottom: 22px; position: relative; margin-bottom: 36px; }
+.sec-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1s cubic-bezier(.6,0,.1,1); }
+.sec-num { font-size: clamp(4rem, 10vw, 8.5rem); font-weight: 900; line-height: 0.78; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.sec-head h2 { font-size: clamp(1.8rem, 4vw, 3.3rem); line-height: 0.98; font-weight: 800; letter-spacing: -0.045em; clip-path: inset(-0.3em 100% -0.3em 0); transition: clip-path .9s cubic-bezier(.6,0,.1,1) .15s; }
+.in .sec-head::after { transform: scaleX(1); }
+.in .sec-head h2 { clip-path: inset(-0.3em -0.2em -0.3em 0); }
+.sec-num { opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .8s cubic-bezier(.2,.7,.1,1); }
+.in .sec-num { opacity: 1; transform: none; }
+
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+figure { margin: 0; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.84rem; font-weight: 500; margin-bottom: 12px; min-height: 1.4em; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend .tag { background: var(--ink); color: var(--paper); padding: 2px 8px; font-weight: 700; }
+
+/* scrollytelling */
+.scrolly { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
+.step { min-height: 80vh; display: flex; align-items: center; }
+.step > div { border-left: 6px solid var(--hair); padding: 2px 0 2px 20px; opacity: .3; transition: opacity .35s, border-color .35s; }
+.step.on > div { opacity: 1; border-left-color: var(--ink); }
+.step p:last-child { margin-bottom: 0; }
+.sticky { position: sticky; top: 72px; align-self: start; min-height: calc(100vh - 100px); display: flex; flex-direction: column; justify-content: center; }
+
+/* ejes */
+.axis text, .grid text { fill: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; font-family: inherit; font-weight: 500; }
+.axis path, .axis line { stroke: var(--hair); }
+.grid line { stroke: var(--hair); }
+.grid .domain { display: none; }
+.base { stroke: var(--ink); stroke-width: 2; }
+.t { fill: var(--ink-2); font-size: 13px; font-weight: 500; }
+.tb { fill: var(--ink); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.ann { fill: var(--ink); font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+.ann-bg { fill: var(--paper); }
+.lead { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; opacity: 0; transition: opacity .1s; max-width: 260px;
+  background: var(--ink); color: var(--paper); padding: 10px 12px; font-size: 0.84rem; line-height: 1.4; }
+.tip b { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.03em; }
+.tip .small { color: inherit; opacity: .75; }
+
+details { margin-top: 14px; font-size: 0.84rem; }
+summary { cursor: pointer; width: fit-content; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+table { border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; border-top: 2px solid var(--ink); }
+th, td { padding: 5px 14px 5px 0; border-bottom: 1px solid var(--hair); text-align: right; }
+th { font-weight: 700; }
+th:first-child, td:first-child { text-align: left; }
+
+blockquote { margin: 28px 0; padding: 18px 0 0; border-top: 3px solid var(--ink); font-size: 1.35rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.025em; max-width: 30ch; }
+blockquote p { margin: 0 0 12px; }
+blockquote footer { font-size: 0.84rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+
+.actions { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid var(--ink); }
+.actions li { padding: 18px 20px 8px 0; }
+.actions li + li { border-left: 1px solid var(--ink); padding-left: 20px; }
+.actions h3 { font-size: 1.35rem; line-height: 1.05; margin: 0 0 10px; letter-spacing: -0.035em; }
+.actions p { font-size: 0.98rem; color: var(--ink-2); }
+.limits { margin-top: 48px; padding: 22px 24px; border: 2px solid var(--ink); max-width: 80ch; }
+.limits h3 { font-size: 1.1rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+.limits p { font-size: 0.95rem; color: var(--ink-2); margin: 0; }
+footer.page { margin: 80px 0 0; padding: 20px 0 56px; border-top: 3px solid var(--ink); }
+
+@media (max-width: 860px) {
+  .hero-grid, .split, .scrolly { grid-template-columns: 1fr; gap: 32px; }
+  .sec-head { grid-template-columns: 1fr; gap: 8px; }
+  .brand { display: none; }
+  .bar-in { justify-content: center; }
+  .seg button { padding: 6px 10px; }
+  .sticky { order: -1; top: 55px; min-height: 0; z-index: 5; background: var(--paper); padding: 8px 0 10px; border-bottom: 1px solid var(--hair); }
+  .step { min-height: 85vh; align-items: flex-end; padding-bottom: 6vh; }
+  .step > div { background: var(--paper); }
+  .actions { grid-template-columns: 1fr; }
+  .actions li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--ink); }
+  section { margin-top: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero h1 .line > span { transform: none; }
+  .sec-head::after { transform: none; } .sec-head h2 { clip-path: none; } .sec-num { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-in">
+  <span class="brand">Habitaciones vacías</span>
+  <div class="seg" role="group" aria-label="Elegir hotel">
+    <button data-h="Ambos" aria-pressed="true">Los dos</button>
+    <button data-h="City" aria-pressed="false"><i class="sw" style="background:var(--city)"></i>Lisboa</button>
+    <button data-h="Resort" aria-pressed="false"><i class="sw" style="background:var(--resort)"></i>Algarve</button>
+  </div>
+</div><div class="progress" id="progress"></div></div>
+
+<main>
+
+<header class="hero">
+  <h1><span class="line"><span>De cada 100</span></span><span class="line"><span>habitaciones reservadas,</span></span><span class="line"><span>37 se quedan vacías.</span></span></h1>
+  <div class="hero-grid">
+    <div>
+      <p class="lede">Una reserva no es un huésped. Pero el día que entra ya avisa de su riesgo: depende de cuánto falta para la llegada y de si el cliente ha pedido algo.</p>
+      <div class="facts">
+        <div><b data-count="n">0</b><span>reservas entre julio de 2015 y agosto de 2017</span></div>
+        <div><b data-count="canc">0</b><span>reservas canceladas</span></div>
+        <div><b data-count="noches_perdidas">0</b><span>noches de habitación sin ocupar</span></div>
+        <div><b data-count="ingresos_perdidos">0</b><span>millones de euros en tarifas no cobradas*</span></div>
+      </div>
+      <p class="small" style="margin-top:12px">Un hotel urbano en Lisboa y un resort en el Algarve. * Tarifa media × noches canceladas; parte de esas habitaciones pudo revenderse. El selector de arriba filtra los gráficos; las cifras del texto son siempre de los dos hoteles.</p>
+    </div>
+    <figure class="rack" aria-label="Cuadro de 100 habitaciones: 37 quedan vacías por cancelación">
+      <div class="rack-grid" id="rack"></div>
+      <figcaption>
+        <span class="key"><i style="background:var(--city)"></i>El huésped llegó</span>
+        <span class="key"><i style="border:2px solid var(--ink)"></i>Reserva cancelada</span>
+        <span class="counter" id="rackCount"></span>
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<section id="s1" class="rv">
+  <div class="sec-head"><div class="sec-num">01</div><h2>Lisboa pierde más reservas que el Algarve</h2></div>
+  <div class="split">
+    <div>
+      <p>En el hotel urbano se cancelan 4 de cada 10 reservas; en el resort, menos de 3.</p>
+      <p class="dim">La diferencia es real, pero no explica por qué. Los dos hoteles reciben clientes distintos: en Lisboa pesan más los grupos y las agencias. Para entender la cancelación hay que mirar la reserva, no el edificio.</p>
+    </div>
+    <figure><div class="chart" id="c1"></div><figcaption id="t1"></figcaption></figure>
+  </div>
+</section>
+
+<section id="s2" class="rv">
+  <div class="sec-head"><div class="sec-num">02</div><h2>Cuanto antes se reserva, más fácil es que no se llegue</h2></div>
+  <div class="scrolly">
+    <div class="steps">
+      <div class="step" id="p0" data-step="0"><div>
+        <p><strong>La reserva de última hora casi siempre se cumple.</strong> Si entra a menos de una semana de la llegada, se cancela 1 de cada 10.</p>
+      </div></div>
+      <div class="step" id="p1" data-step="1"><div>
+        <p>Cada mes de espera suma riesgo. Con 9 a 12 meses de antelación se cancelan <strong>2 de cada 3</strong> reservas.</p>
+        <p class="small">Pasa el cursor por los puntos para ver cuántas reservas hay en cada tramo.</p>
+      </div></div>
+      <div class="step" id="p2" data-step="2"><div>
+        <p><strong>¿Es la antelación o es el tipo de cliente?</strong> Los grupos y las tarifas no reembolsables reservan con muchos meses y cancelan casi siempre. Repetimos el cálculo solo con reservas sin depósito de clientes internacionales.</p>
+        <p>El patrón se mantiene, más suave.</p>
+      </div></div>
+      <div class="step" id="p3" data-step="3"><div>
+        <p><strong>El riesgo se dispara en el primer mes</strong>, del 6&nbsp;% a más del 20&nbsp;%, y luego se queda en torno al 27&nbsp;%.</p>
+        <p>La subida extrema de las reservas a muchos meses vista es sobre todo cosa de los bloques de grupo.</p>
+        <p class="small">El último tramo de esta línea cae al 1&nbsp;%, pero reúne pocas reservas y no lo interpretamos.</p>
+      </div></div>
+    </div>
+    <div class="sticky"><figure>
+      <div class="legend" id="l2"></div>
+      <div class="chart" id="c2"></div>
+      <figcaption id="t2"></figcaption>
+    </figure></div>
+  </div>
+</section>
+
+<section id="s3" class="rv">
+  <div class="sec-head"><div class="sec-num">03</div><h2>Quien pide algo, viene</h2></div>
+  <div class="split">
+    <div>
+      <p>Una cuna, una planta alta, una cama de matrimonio. Con al menos una petición especial, la cancelación baja del 48&nbsp;% al 22&nbsp;%.</p>
+      <p>Los clientes que repiten cancelan menos de la mitad que los nuevos. Y quien ya canceló alguna vez lo vuelve a hacer en el 92&nbsp;% de los casos.</p>
+      <p class="small">Dejamos fuera el parking y el cambio de habitación: se anotan cuando el cliente llega, así que parecen predecir la cancelación cuando en realidad solo la registran.</p>
+    </div>
+    <figure><div class="chart" id="c3"></div><figcaption id="t3"></figcaption></figure>
+  </div>
+</section>
+
+<section id="s4" class="rv">
+  <div class="sec-head"><div class="sec-num">04</div><h2>Con las dos señales juntas, el riesgo se puede leer</h2></div>
+  <div class="split">
+    <div>
+      <p>Cada casilla es un tipo de reserva. Con 3 a 6 meses de antelación, una reserva sin peticiones se cancela más de la mitad de las veces; si el cliente ha pedido algo, una de cada cuatro.</p>
+      <p class="dim">La diferencia aparece en todos los tramos de antelación salvo en el de última hora, donde casi todas las reservas se cumplen.</p>
+    </div>
+    <figure><div class="legend" id="l4"></div><div class="chart" id="c4"></div><figcaption id="t4"></figcaption></figure>
+  </div>
+</section>
+
+<section id="s5" class="rv">
+  <div class="sec-head"><div class="sec-num">05</div><h2>La historia que descartamos: «los portugueses cancelan más»</h2></div>
+  <div class="split">
+    <div>
+      <p>En los datos, las reservas de residentes en Portugal se cancelan un 58&nbsp;%, frente al 24&nbsp;% de las internacionales. Parecía el titular.</p>
+      <p>Al separar por canal, la brecha deja de ser creíble: los clientes internacionales que reservan por agencia offline cancelan el 2&nbsp;%. Los autores del conjunto de datos lo explican:</p>
+      <blockquote>
+        <p>It is also common for hotels not to know the correct nationality of the customer until the moment of check-in.</p>
+        <footer>Antonio, de Almeida y Nunes (2019), Data in Brief 22, p. 44</footer>
+      </blockquote>
+      <p class="dim">La nacionalidad se corrige al llegar, así que las reservas canceladas conservan un país provisional. Es un sesgo de registro, no de comportamiento.</p>
+    </div>
+    <figure><div class="legend" id="l5"></div><div class="chart" id="c5"></div><figcaption id="t5"></figcaption></figure>
+  </div>
+</section>
+
+<section id="s6" class="rv">
+  <div class="sec-head"><div class="sec-num">06</div><h2>El riesgo de una reserva se ve el día que entra</h2></div>
+  <p style="font-size:1.25rem;line-height:1.35;font-weight:500;letter-spacing:-0.015em;max-width:44ch">La antelación y las peticiones especiales se conocen en el momento de reservar. Juntas separan las reservas que casi siempre se cumplen de las que son una moneda al aire.</p>
+  <ul class="actions">
+    <li><h3>Depósito según la antelación</h3><p>Pedir depósito o una confirmación a partir del primer mes, que es cuando el riesgo se triplica.</p></li>
+    <li><h3>Hablar con las reservas sin peticiones</h3><p>Un mensaje antes de la llegada que invite a pedir algo funciona también como confirmación.</p></li>
+    <li><h3>Sobreventa por perfil de reserva</h3><p>Ajustar el overbooking según la mezcla de reservas de cada fecha, no con una tasa media fija.</p></li>
+  </ul>
+  <div class="limits">
+    <h3>Qué no dicen estos datos</h3>
+    <p>Son dos hoteles y dos años; no se pueden generalizar a otros mercados. La relación es observacional: la antelación no causa la cancelación. Las peticiones especiales pueden añadirse cerca de la llegada, así que parte de su efecto puede deberse a que la reserva ya estaba decidida. Los bloques de grupo se comportan de otra manera y merecen su propio análisis.</p>
+  </div>
+  <footer class="page small">
+    Datos: N. Antonio, A. de Almeida y L. Nunes (2019), «Hotel booking demand datasets», <em>Data in Brief</em> 22, 41–49.
+    Se analizan 117.395 reservas tras la limpieza: sin tarifas iguales a 0, negativas o de 1.000 € o más, sin estancias de 0 noches y sin reservas de 5 o más adultos, niños o bebés.
+    Las tasas son el porcentaje de reservas canceladas en cada grupo. PEC 3, Visualización de datos, UOC.
+  </footer>
+</section>
+
+</main>
+<div class="tip" id="tip" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+const LT = ["0-7 d","8-30 d","1-2 m","2-3 m","3-6 m","6-9 m","9-12 m",">1 año"];
+const LTs = {"0-7 d":"<1 sem","8-30 d":"1 mes","1-2 m":"2 m","2-3 m":"3 m","3-6 m":"6 m","6-9 m":"9 m","9-12 m":"1 año",">1 año":"+1 año"};
+const LTlong = {"0-7 d":"menos de 1 semana","8-30 d":"de 1 semana a 1 mes","1-2 m":"1–2 meses","2-3 m":"2–3 meses","3-6 m":"3–6 meses","6-9 m":"6–9 meses","9-12 m":"9–12 meses",">1 año":"más de 1 año"};
+const HN = {Ambos: "Los dos hoteles", City: "Lisboa, urbano", Resort: "Algarve, resort"};
+const HV = {Ambos: "--both", City: "--city", Resort: "--resort"};
+const pct = d3.format(".0%"), num = n => Math.round(n).toLocaleString("es-ES");
+const S = { hotel: "Ambos", step: 0 };
+const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const col = h => `var(${HV[h]})`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const D = ms => reduce ? 0 : ms;               // duración de transición
+const seen = new Set();                         // gráficos que ya han entrado en pantalla (animan una vez)
+const T = DATA.total[0];
+
+// ---------- portada: cifras que cuentan + cuadro de habitaciones ----------
+const fmt = {n: num, canc: num, noches_perdidas: num, ingresos_perdidos: v => (v / 1e6).toLocaleString("es-ES", {minimumFractionDigits: 1, maximumFractionDigits: 1})};
+d3.selectAll("[data-count]").each(function () {
+  const k = this.dataset.count, el = d3.select(this);
+  el.transition().delay(D(500)).duration(D(1600)).ease(d3.easeCubicOut).tween("text", () => v => el.text(fmt[k](T[k] * v)));
+});
+
+(function rack() {
+  const g = d3.select("#rack"), k = Math.round(T.rate * 100);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const idx = d3.range(100).sort(() => rnd() - 0.5).slice(0, k);
+  const rooms = [];
+  for (let f = 10; f >= 1; f--) {
+    g.append("div").attr("class", "floor").text(f);
+    for (let r = 1; r <= 10; r++) rooms.push(g.append("div").attr("class", "room").text(f * 100 + r));
+  }
+  const cnt = d3.select("#rackCount");
+  idx.forEach((i, j) => {
+    const go = () => { rooms[i].classed("empty", true); cnt.text(`${j + 1} vacías de 100`); };
+    reduce ? go() : setTimeout(go, 900 + j * 55);
+  });
+})();
+
+d3.select("#ticker").html(Array(2).fill(
+  `<span>${num(T.n)} reservas</span><span>${num(T.canc)} canceladas</span><span>${num(T.noches_perdidas)} noches vacías</span><span>1 de cada 10 si se reserva a menos de una semana</span><span>2 de cada 3 si se reserva con 9 a 12 meses</span><span>Con una petición especial, la mitad de riesgo</span>`).join(""));
+
+// ---------- utilidades ----------
+const tip = d3.select("#tip");
+function showTip(ev, html) {
+  tip.html(html).style("opacity", 1);
+  const w = tip.node().offsetWidth, x = ev.clientX + 16;
+  tip.style("left", (x + w > innerWidth - 8 ? ev.clientX - w - 16 : x) + "px").style("top", (ev.clientY + 16) + "px");
+}
+const hideTip = () => tip.style("opacity", 0);
+const tipRate = (title, d) => `<div>${title}</div><b>${pct(d.rate)}</b> canceladas<div class="small">${num(d.canc)} de ${num(d.n)} reservas</div>`;
+const hover = (sel, html) => sel.attr("tabindex", 0)
+  .on("mousemove", (e, d) => showTip(e, html(d)))
+  .on("focus", function (e, d) { const r = this.getBoundingClientRect(); showTip({clientX: r.right, clientY: r.top}, html(d)); })
+  .on("mouseleave blur", hideTip);
+function table(sel, cols, rows) {
+  d3.select(sel).html(`<details><summary>Ver los datos</summary><table><tr>${cols.map(c => `<th>${c[0]}</th>`).join("")}</tr>${
+    rows.map(r => `<tr>${cols.map(c => `<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</table></details>`);
+}
+function svg(id, h) {
+  const el = d3.select(id); el.selectAll("*").remove();
+  const w = el.node().clientWidth;
+  return [el.append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("height", h), w];
+}
+const yGrid = (s, y, x0, x1, n = 4) => s.append("g").attr("class", "grid").attr("transform", `translate(${x0},0)`)
+  .call(d3.axisLeft(y).ticks(n).tickFormat(pct).tickSize(-(x1 - x0)).tickPadding(8));
+const label = (s, x, y, txt, anchor = "start", cls = "ann") => {  // texto con halo del color del fondo
+  const g = s.append("g");
+  g.append("text").attr("class", cls).attr("x", x).attr("y", y).attr("dy", "0.35em").attr("text-anchor", anchor)
+    .attr("stroke", "var(--paper)").attr("stroke-width", 5).attr("stroke-linejoin", "round").text(txt);
+  g.append("text").attr("class", cls).attr("x", x).attr("y", y).attr("dy", "0.35em").attr("text-anchor", anchor).text(txt);
+  return g;
+};
+
+// ---------- 01 · por hotel ----------
+function c1(anim) {
+  const rows = DATA.hotel, H = 190, m = {t: 22, r: 60, b: 30, l: 124}, [s, w] = svg("#c1", H);
+  const x = d3.scaleLinear([0, 0.5], [m.l, w - m.r]), y = d3.scaleBand(["City", "Resort"], [m.t, H - m.b]).padding(0.3);
+  s.append("g").attr("class", "grid").attr("transform", `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).ticks(5).tickFormat(pct).tickSize(-(H - m.t - m.b)).tickPadding(8));
+  const bars = hover(s.selectAll("rect").data(rows).join("rect")
+    .attr("x", x(0)).attr("y", d => y(d.hotel)).attr("height", y.bandwidth()).attr("width", d => anim ? 0 : x(d.rate) - x(0))
+    .attr("fill", d => col(d.hotel)).attr("opacity", d => S.hotel === "Ambos" || S.hotel === d.hotel ? 1 : 0.2), d => tipRate(HN[d.hotel], d));
+  bars.transition().duration(D(anim ? 900 : 0)).delay((d, i) => i * 120).ease(d3.easeCubicOut).attr("width", d => x(d.rate) - x(0));
+  s.append("line").attr("class", "base").attr("x1", x(0)).attr("x2", x(0)).attr("y1", m.t - 6).attr("y2", H - m.b);
+  s.append("line").attr("x1", x(T.rate)).attr("x2", x(T.rate)).attr("y1", m.t - 12).attr("y2", H - m.b).attr("stroke", "var(--ink)").attr("stroke-width", 2).attr("stroke-dasharray", "2 3");
+  s.append("text").attr("class", "tb").attr("x", x(T.rate)).attr("y", m.t - 16).attr("text-anchor", "middle").text(`media ${pct(T.rate)}`);
+  s.selectAll(".v").data(rows).join("text").attr("class", "tb").style("font-size", "20px").style("font-weight", 800)
+    .attr("x", d => x(d.rate) + 10).attr("y", d => y(d.hotel) + y.bandwidth() / 2).attr("dy", "0.35em").text(d => pct(d.rate))
+    .attr("opacity", anim ? 0 : 1).transition().delay(D(anim ? 800 : 0)).duration(D(300)).attr("opacity", 1);
+  s.selectAll(".n").data(rows).join("text").attr("class", "tb").attr("x", m.l - 14).attr("text-anchor", "end").attr("y", d => y(d.hotel) + y.bandwidth() / 2).attr("dy", "0.35em")
+    .text(d => d.hotel === "City" ? "Lisboa" : "Algarve");
+  table("#t1", [["Hotel", d => HN[d.hotel]], ["Reservas", d => num(d.n)], ["Canceladas", d => num(d.canc)], ["Tasa", d => pct(d.rate)]], rows);
+}
+
+// ---------- 02 · antelación (scrollytelling) ----------
+function c2(prevStep) {
+  const narrow = d3.select("#c2").node().clientWidth < 520;
+  const H = narrow ? 320 : 400, m = {t: 26, r: narrow ? 66 : 100, b: narrow ? 56 : 40, l: 44}, [s, w] = svg("#c2", H);
+  const x = d3.scalePoint(LT, [m.l, w - m.r]).padding(0.25), y = d3.scaleLinear([0, 0.8], [H - m.b, m.t]);
+  yGrid(s, y, m.l, w - m.r);
+  s.append("line").attr("class", "base").attr("x1", m.l).attr("x2", w - m.r).attr("y1", y(0)).attr("y2", y(0));
+  s.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b + 4})`).call(d3.axisBottom(x).tickSize(0).tickPadding(10).tickFormat(d => LTs[d]))
+    .call(g => g.select(".domain").remove()).selectAll("text").attr("transform", narrow ? "rotate(-40)" : null).style("text-anchor", narrow ? "end" : null);
+  if (!narrow) s.append("text").attr("class", "t").attr("x", w - m.r).attr("y", H - 2).attr("text-anchor", "end").style("font-size", "12px").text("antelación de la reserva →");
+  const c = col(S.hotel), filtros = S.step >= 2 ? ["todas", "limpio"] : ["todas"];
+  if (S.step >= 3) {
+    const band = s.append("rect").attr("x", x("1-2 m") - 10).attr("y", y(0.32)).attr("height", y(0.22) - y(0.32)).attr("fill", "var(--paper-2)")
+      .attr("width", prevStep < 3 ? 0 : x("9-12 m") - x("1-2 m") + 20);
+    band.transition().duration(D(700)).ease(d3.easeCubicInOut).attr("width", x("9-12 m") - x("1-2 m") + 20);
+    label(s, x("1-2 m") - 10, y(0.32) - 12, "se estabiliza en torno al 27 %").attr("opacity", prevStep < 3 ? 0 : 1).transition().delay(D(500)).duration(D(300)).attr("opacity", 1);
+  }
+  const line = d3.line().x(d => x(d.lt)).y(d => y(d.rate)).curve(d3.curveMonotoneX);
+  const legend = [];
+  for (const f of filtros) {
+    let pts = DATA.lead.filter(d => d.hotel === S.hotel && d.filtro === f);
+    if (S.step === 0) pts = pts.slice(0, 1);
+    const ghost = f === "todas" && S.step >= 2, clean = f === "limpio";
+    const path = s.append("path").datum(pts).attr("fill", "none").attr("stroke", c).attr("stroke-width", clean ? 3 : 3)
+      .attr("opacity", ghost ? 0.25 : 1).attr("d", line);
+    const draw = (f === "todas" && S.step === 1 && prevStep < 1) || (clean && S.step === 2 && prevStep < 2);
+    if (draw && !reduce) {
+      const L = path.node().getTotalLength();
+      path.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().duration(1100).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0);
+    }
+    if (!clean && S.step >= 2 && prevStep < 2) path.attr("opacity", 1).transition().duration(D(600)).attr("opacity", 0.25);
+    const dots = s.append("g").selectAll("circle").data(pts).join("circle").attr("cx", d => x(d.lt)).attr("cy", d => y(d.rate))
+      .attr("r", S.step === 0 ? 9 : 5).attr("fill", clean ? "var(--paper)" : c).attr("stroke", clean ? c : "var(--paper)").attr("stroke-width", clean ? 3 : 2).attr("opacity", ghost ? 0.25 : 1);
+    if (draw && !reduce) dots.attr("r", 0).transition().delay((d, i) => 1100 * i / pts.length).duration(250).attr("r", 5);
+    if (S.step === 0 && prevStep !== 0 && !reduce) dots.attr("r", 0).transition().duration(500).ease(d3.easeBackOut).attr("r", 9);
+    hover(s.append("g").selectAll("circle").data(pts).join("circle").attr("cx", d => x(d.lt)).attr("cy", d => y(d.rate)).attr("r", 14).attr("fill", "transparent"),
+      d => tipRate(`${clean ? "Sin depósito, clientes internacionales" : "Todas las reservas"}<br>Antelación: ${LTlong[d.lt]}`, d));
+    const last = pts[pts.length - 1];
+    if (S.step > 0) label(s, x(last.lt) + 12, y(last.rate), clean ? "sin grupos" : "todas", "start", ghost ? "t" : "tb").attr("opacity", ghost ? 0.6 : 1);
+    legend.push(`<span><svg width="24" height="12"><line x1="1" x2="23" y1="6" y2="6" stroke="${c}" stroke-width="3" opacity="${ghost ? .3 : 1}"/><circle cx="12" cy="6" r="4" fill="${clean ? "var(--paper)" : c}" stroke="${clean ? c : "var(--paper)"}" stroke-width="2"/></svg>${clean ? "Sin depósito, clientes internacionales" : "Todas las reservas"}</span>`);
+  }
+  const lead = DATA.lead.filter(d => d.hotel === S.hotel && d.filtro === "todas");
+  const callout = (d, txt, dx, dy, delay) => {
+    const g = s.append("g").attr("opacity", 0);
+    g.append("path").attr("class", "lead").attr("d", `M${x(d.lt)},${y(d.rate) - 11} L${x(d.lt) + dx},${y(d.rate) - dy}`);
+    g.node().appendChild(label(s, x(d.lt) + dx + (dx > 0 ? 6 : -6), y(d.rate) - dy, txt, dx > 0 ? "start" : "end").node());
+    g.transition().delay(D(delay)).duration(D(300)).attr("opacity", 1);
+  };
+  if (S.step === 0) callout(lead[0], `${pct(lead[0].rate)}: 1 de cada 10`, 28, 44, 300);
+  if (S.step === 1) callout(lead[6], `${pct(lead[6].rate)}: 2 de cada 3`, -28, 40, prevStep < 1 ? 1000 : 0);
+  d3.select("#l2").html(`<span class="tag">${HN[S.hotel]}</span>` + legend.join(""));
+  table("#t2", [["Segmento", d => d.filtro === "limpio" ? "Sin depósito, internacionales" : "Todas"], ["Antelación", d => LTlong[d.lt]], ["Reservas", d => num(d.n)], ["Tasa", d => pct(d.rate)]],
+    DATA.lead.filter(d => d.hotel === S.hotel));
+}
+
+// ---------- 03 · señales ----------
+function c3(anim) {
+  const narrow = d3.select("#c3").node().clientWidth < 520;
+  const vars = [["Peticiones especiales", narrow ? "Peticiones" : "Peticiones especiales"], ["Cliente", narrow ? "Cliente" : "Tipo de cliente"], ["Canceló antes", narrow ? "¿Canceló?" : "¿Canceló antes?"]];
+  const short = v => narrow && v === "Repetidor" ? "Repite" : v;
+  const H = 300, m = {t: 44, b: 34}, [s, w] = svg("#c3", H);
+  const gap = 24, pw = (w - gap * 2) / 3, y = d3.scaleLinear([0, 1], [H - m.b, m.t]);
+  const ref = S.hotel === "Ambos" ? T.rate : DATA.hotel.find(d => d.hotel === S.hotel).rate;
+  const rows = [];
+  vars.forEach(([v, lab], i) => {
+    const g = s.append("g").attr("transform", `translate(${i * (pw + gap)},0)`);
+    const pts = DATA.senales.filter(d => d.var === v && d.hotel === S.hotel);
+    rows.push(...pts);
+    const x = d3.scaleBand(pts.map(d => d.v), [0, pw]).padding(0.22);
+    g.append("line").attr("x2", pw).attr("y1", 0).attr("y2", 0).attr("stroke", "var(--ink)").attr("stroke-width", 3);
+    g.append("text").attr("class", "tb").attr("y", 22).text(lab);
+    const bars = hover(g.selectAll("rect").data(pts).join("rect").attr("x", d => x(d.v)).attr("width", x.bandwidth())
+      .attr("y", d => anim ? y(0) : y(d.rate)).attr("height", d => anim ? 0 : y(0) - y(d.rate))
+      .attr("fill", col(S.hotel)).attr("opacity", d => d.rate > ref ? 1 : 0.4), d => tipRate(`${lab}: ${d.v}`, d));
+    bars.transition().duration(D(anim ? 800 : 0)).delay((d, j) => i * 150 + j * 60).ease(d3.easeCubicOut).attr("y", d => y(d.rate)).attr("height", d => y(0) - y(d.rate));
+    g.append("line").attr("class", "base").attr("x2", pw).attr("y1", y(0)).attr("y2", y(0));
+    g.append("line").attr("x1", -4).attr("x2", pw + 4).attr("y1", y(ref)).attr("y2", y(ref)).attr("stroke", "var(--ink)").attr("stroke-width", 2).attr("stroke-dasharray", "2 3");
+    if (i === 0) label(g, pw, y(ref) - 10, `media ${pct(ref)}`, "end", "t");
+    g.selectAll(".v").data(pts).join("text").attr("class", "tb").attr("text-anchor", "middle").attr("x", d => x(d.v) + x.bandwidth() / 2)
+      .attr("y", d => Math.abs(y(d.rate) - y(ref)) < 18 ? Math.min(y(d.rate), y(ref)) - 8 : y(d.rate) - 8).text(d => pct(d.rate)).attr("opacity", anim ? 0 : 1).transition().delay(D(anim ? 900 : 0)).duration(D(300)).attr("opacity", 1);
+    g.selectAll(".c").data(pts).join("text").attr("class", "t").attr("text-anchor", "middle").attr("x", d => x(d.v) + x.bandwidth() / 2).attr("y", H - m.b + 20).text(d => short(d.v));
+  });
+  table("#t3", [["Variable", d => d.var], ["Valor", d => d.v], ["Reservas", d => num(d.n)], ["Tasa", d => pct(d.rate)]], rows);
+}
+
+// ---------- 04 · matriz de riesgo ----------
+function c4(anim) {
+  const PE = ["0", "1", "2+"], PEl = {"0": "Ninguna", "1": "Una", "2+": "Dos o más"};
+  const cells = DATA.matriz.filter(d => d.hotel === S.hotel);
+  const narrow = d3.select("#c4").node().clientWidth < 520;
+  const H = 310, m = {t: 44, r: 4, b: narrow ? 52 : 34, l: 92}, [s, w] = svg("#c4", H);
+  const x = d3.scaleBand(LT, [m.l, w - m.r]).paddingInner(0.05), y = d3.scaleBand(PE, [m.t, H - m.b]).paddingInner(0.05);
+  const ramp = cssv("--seq").split(",").map(s => s.trim()), c = d3.scaleLinear(d3.range(5).map(i => i * 0.9 / 4), ramp).clamp(true);
+  s.append("text").attr("class", "tb").attr("x", m.l - 12).attr("y", m.t - 16).attr("text-anchor", "end").text("Peticiones");
+  const tiles = hover(s.selectAll("rect").data(cells).join("rect").attr("x", d => x(d.lt)).attr("y", d => y(d.pe)).attr("width", x.bandwidth()).attr("height", y.bandwidth())
+    .attr("fill", d => c(d.rate)).attr("opacity", d => anim ? 0 : d.n < 100 ? 0.35 : 1),
+    d => tipRate(`Antelación: ${LTlong[d.lt]}<br>Peticiones especiales: ${PEl[d.pe].toLowerCase()}${d.n < 100 ? "<br><em>Pocas reservas: tómalo con cautela</em>" : ""}`, d));
+  const delay = d => (LT.indexOf(d.lt) + PE.indexOf(d.pe)) * 55;
+  tiles.transition().delay(d => D(anim ? delay(d) : 0)).duration(D(anim ? 400 : 0)).attr("opacity", d => d.n < 100 ? 0.35 : 1);
+  s.selectAll(".v").data(cells).join("text").attr("x", d => x(d.lt) + x.bandwidth() / 2).attr("y", d => y(d.pe) + y.bandwidth() / 2).attr("dy", "0.35em")
+    .attr("text-anchor", "middle").style("font-size", narrow ? "11px" : "16px").style("font-weight", 800).style("letter-spacing", "-0.03em").style("pointer-events", "none")
+    .style("font-variant-numeric", "tabular-nums").attr("fill", d => d3.lab(c(d.rate)).l > 60 ? "#000" : "#fff")
+    .attr("opacity", d => anim ? 0 : d.n < 100 ? 0.6 : 1).text(d => Math.round(d.rate * 100))
+    .transition().delay(d => D(anim ? delay(d) + 150 : 0)).duration(D(anim ? 300 : 0)).attr("opacity", d => d.n < 100 ? 0.6 : 1);
+  s.selectAll(".r").data(PE).join("text").attr("class", "tb").attr("x", m.l - 12).attr("text-anchor", "end").attr("y", d => y(d) + y.bandwidth() / 2).attr("dy", "0.35em").text(d => PEl[d]);
+  s.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.b + 2})`).call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat(d => LTs[d]))
+    .call(g => g.select(".domain").remove()).selectAll("text").attr("transform", narrow ? "rotate(-40)" : null).style("text-anchor", narrow ? "end" : null).style("font-size", narrow ? "10.5px" : null);
+  const a = cells.find(d => d.lt === "3-6 m" && d.pe === "0"), b = cells.find(d => d.lt === "3-6 m" && d.pe === "1");
+  const hx = x("3-6 m") - 4, hy = y("0") - 4, hw = x.bandwidth() + 8, hh = y("1") + y.bandwidth() - y("0") + 8;
+  const ring = s.append("rect").attr("x", hx).attr("y", hy).attr("width", hw).attr("height", hh).attr("fill", "none").attr("stroke", "var(--resort)").attr("stroke-width", 4).style("pointer-events", "none");
+  if (anim && !reduce) { const L = 2 * (hw + hh); ring.attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L).transition().delay(800).duration(700).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0); }
+  s.append("text").attr("class", "ann").style("font-size", "16px").style("font-weight", 800).attr("x", x("3-6 m") + x.bandwidth() / 2).attr("y", m.t - 16).attr("text-anchor", "middle")
+    .text(`${pct(a.rate)} → ${pct(b.rate)}`).attr("opacity", anim ? 0 : 1).transition().delay(D(anim ? 1300 : 0)).duration(D(300)).attr("opacity", 1);
+  d3.select("#l4").html(`<span class="tag">${HN[S.hotel]}</span><span>% cancelado</span>
+    <span><svg width="110" height="12"><defs><linearGradient id="gr">${ramp.map((r, i) => `<stop offset="${i / 4}" stop-color="${r}"/>`).join("")}</linearGradient></defs><rect width="110" height="12" fill="url(#gr)"/></svg>0–90 %</span>
+    <span class="small">Casillas pálidas: menos de 100 reservas</span>`);
+  table("#t4", [["Antelación", d => LTlong[d.lt]], ["Peticiones", d => PEl[d.pe]], ["Reservas", d => num(d.n)], ["Tasa", d => pct(d.rate)]], cells);
+}
+
+// ---------- 05 · Portugal frente a internacional ----------
+function c5(anim) {
+  const segs = ["Total", "Groups", "Offline TA/TO", "Online TA", "Corporate", "Direct"];
+  const es = {"Total": "Todas", "Groups": "Grupos", "Offline TA/TO": "Agencia offline", "Online TA": "Agencia online", "Corporate": "Empresa", "Direct": "Directa"};
+  const H = 320, m = {t: 10, r: 28, b: 34, l: 120}, [s, w] = svg("#c5", H);
+  const x = d3.scaleLinear([0, 1], [m.l, w - m.r]), y = d3.scalePoint(segs, [m.t + 16, H - m.b - 16]);
+  s.append("g").attr("class", "grid").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat(pct).tickSize(-(H - m.t - m.b)).tickPadding(8));
+  const get = (sg, l) => DATA.portugal.find(d => d.seg === sg && d.local === l);
+  segs.forEach((sg, i) => {
+    const a = get(sg, "Internacional"), b = get(sg, "Portugal"), mid = x((a.rate + b.rate) / 2);
+    const ln = s.append("line").attr("y1", y(sg)).attr("y2", y(sg)).attr("stroke", "var(--ink)").attr("stroke-width", 3).attr("opacity", 0.18)
+      .attr("x1", anim ? mid : x(a.rate)).attr("x2", anim ? mid : x(b.rate));
+    ln.transition().delay(D(anim ? i * 90 : 0)).duration(D(anim ? 800 : 0)).ease(d3.easeCubicOut).attr("x1", x(a.rate)).attr("x2", x(b.rate));
+    hover(s.selectAll(null).data([a, b]).join("circle").attr("cy", y(sg)).attr("r", 7).attr("cx", anim ? mid : d => x(d.rate))
+      .attr("fill", d => d.local === "Portugal" ? "var(--ink)" : "var(--paper)").attr("stroke", "var(--ink)").attr("stroke-width", 2.5),
+      d => tipRate(`${es[sg]}, ${d.local === "Portugal" ? "residentes en Portugal" : "internacionales"}`, d))
+      .transition().delay(D(anim ? i * 90 : 0)).duration(D(anim ? 800 : 0)).ease(d3.easeCubicOut).attr("cx", d => x(d.rate));
+    s.append("text").attr("class", sg === "Total" ? "tb" : "t").attr("x", m.l - 14).attr("text-anchor", "end").attr("y", y(sg)).attr("dy", "0.35em").text(es[sg]);
+  });
+  const oa = get("Offline TA/TO", "Internacional");
+  const g = s.append("g").attr("opacity", anim ? 0 : 1);
+  g.append("path").attr("class", "lead").attr("d", `M${x(oa.rate) + 6},${y("Offline TA/TO") - 9} L${x(oa.rate) + 26},${y("Offline TA/TO") - 24}`);
+  g.node().appendChild(label(s, x(oa.rate) + 30, y("Offline TA/TO") - 24, `${pct(oa.rate)}: poco creíble`).node());
+  g.transition().delay(D(anim ? 1100 : 0)).duration(D(300)).attr("opacity", 1);
+  d3.select("#l5").html(`<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/></svg>Internacionales</span>
+    <span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="var(--ink)"/></svg>Residentes en Portugal</span>`);
+  table("#t5", [["Canal", d => es[d.seg]], ["Origen", d => d.local], ["Reservas", d => num(d.n)], ["Tasa", d => pct(d.rate)]], DATA.portugal);
+}
+
+// ---------- orquestación ----------
+const charts = {s1: c1, s3: c3, s4: c4, s5: c5};
+const renderAll = () => { for (const [k, f] of Object.entries(charts)) f(false); c2(S.step); };
+
+d3.selectAll(".seg button").on("click", function () {
+  S.hotel = this.dataset.h;
+  d3.selectAll(".seg button").attr("aria-pressed", function () { return this.dataset.h === S.hotel; });
+  for (const [k, f] of Object.entries(charts)) f(true);   // al cambiar de hotel, los gráficos se reconstruyen animados
+  c2(-1);
+});
+
+// entrada de secciones: título y regla se dibujan; el gráfico anima la primera vez
+const ro = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting || seen.has(e.target.id)) return;
+  seen.add(e.target.id); e.target.classList.add("in");
+  charts[e.target.id]?.(true);
+}), {rootMargin: "0px 0px -25% 0px"});
+document.querySelectorAll(".rv").forEach(el => ro.observe(el));
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const st = +e.target.dataset.step;
+  d3.selectAll(".step").classed("on", function () { return this === e.target; });
+  if (st !== S.step) { const prev = S.step; S.step = st; c2(prev); }
+}), {rootMargin: innerWidth > 860 ? "-45% 0px -45% 0px" : "-72% 0px -18% 0px"});
+document.querySelectorAll(".step").forEach(el => io.observe(el));
+d3.select("#p0").classed("on", true);
+
+// barra de progreso de lectura
+const prog = document.getElementById("progress");
+addEventListener("scroll", () => { prog.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`; }, {passive: true});
+
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+let rt, lw = innerWidth; addEventListener("resize", () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rt); rt = setTimeout(renderAll, 150); });
+c2(0);
+document.fonts.ready.then(() => { for (const id of seen) charts[id]?.(false); c2(S.step); });
+</script>
+</body>
+</html>
